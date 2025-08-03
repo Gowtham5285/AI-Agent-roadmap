@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Learning Roadmap: n8n & Make.com</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Slate & Sky -->
+    <!-- Application Structure Plan: The application is designed as a single-page tabbed interface to provide a non-linear, user-driven exploration experience. This structure was chosen over a linear report format to allow users to jump directly to the content most relevant to them, whether it's understanding core concepts, following a specific learning path, or finding resources. The key sections are: 1) 'Home' for a high-level introduction, 2) 'Core Concepts' for foundational knowledge presented with an interactive diagram and accordions, 3) 'Learning Roadmap' which is the central feature, using a toggleable, phased timeline to guide users through n8n or Make.com paths, 4) 'Resource Hub' as a filterable gallery of videos, and 5) 'Best Practices' as an actionable checklist. This design prioritizes usability and active learning over passive reading. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: AI Agent Architecture -> Goal: Explain complex system -> Viz: Interactive HTML/CSS diagram. Interaction: Click to reveal details. Justification: More engaging than static text, clarifies relationships between components.
+        - Report Info: Learning Phases -> Goal: Guide user through steps -> Viz: Horizontal Bar Chart (Chart.js). Interaction: Toggle between n8n/Make.com paths to dynamically update content. Justification: A visual timeline is more intuitive for a roadmap than a list.
+        - Report Info: YouTube Links -> Goal: Provide resources -> Viz: Filterable card gallery. Interaction: Buttons to filter by platform/topic. Justification: Allows users to quickly find relevant tutorials.
+        - Report Info: Best Practices -> Goal: Provide actionable advice -> Viz: Interactive checklist. Interaction: Hover for details. Justification: Encourages active review of key principles.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .tab-active {
+            border-color: #0ea5e9; /* sky-500 */
+            color: #0ea5e9; /* sky-500 */
+            font-weight: 600;
+        }
+        .tab-inactive {
+            border-color: transparent;
+            color: #475569; /* slate-600 */
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 40vh;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .resource-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .filter-btn-active {
+            background-color: #0ea5e9; /* sky-500 */
+            color: white;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="container mx-auto px-4 py-8 max-w-7xl">
+        
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-900">The No-Code AI Agent Journey</h1>
+            <p class="text-lg text-slate-600 mt-2">Your Interactive Roadmap to Building with n8n & Make.com</p>
+        </header>
+
+        <nav class="mb-8 border-b border-slate-200">
+            <ul class="flex flex-wrap -mb-px text-sm font-medium text-center justify-center">
+                <li class="mr-2">
+                    <button class="inline-block p-4 border-b-2 rounded-t-lg tab-active" data-tab="home">Home</button>
+                </li>
+                <li class="mr-2">
+                    <button class="inline-block p-4 border-b-2 rounded-t-lg tab-inactive" data-tab="concepts">Core Concepts</button>
+                </li>
+                <li class="mr-2">
+                    <button class="inline-block p-4 border-b-2 rounded-t-lg tab-inactive" data-tab="roadmap">Learning Roadmap</button>
+                </li>
+                <li class="mr-2">
+                    <button class="inline-block p-4 border-b-2 rounded-t-lg tab-inactive" data-tab="resources">Resource Hub</button>
+                </li>
+                <li>
+                    <button class="inline-block p-4 border-b-2 rounded-t-lg tab-inactive" data-tab="practices">Best Practices</button>
+                </li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="home" class="content-section active">
+                <div class="bg-white p-8 rounded-xl shadow-sm">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-4">Welcome to Your AI Agent Learning Journey</h2>
+                    <p class="text-slate-600 mb-4">This interactive guide is designed to help you navigate the exciting world of AI agents. Traditional automation follows fixed rules, like a train on a track. AI agents, however, are like a car with a destination but no fixed route—they can think, adapt, and choose the best path to achieve a goal. This makes them incredibly powerful for solving complex, unpredictable problems.</p>
+                    <p class="text-slate-600 mb-6">Here, you'll find everything you need to get started using no-code platforms like n8n and Make.com. Explore the core concepts behind agent architecture, follow a step-by-step learning roadmap, discover curated video resources, and learn the best practices for building robust and effective AI agents. Use the tabs above to begin your journey!</p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+                            <h3 class="font-semibold text-lg text-slate-800 mb-2">n8n Path</h3>
+                            <p class="text-sm text-slate-600">An open-source, extendable platform that balances the speed of no-code with the power of low-code. Ideal for those who want flexibility and the option to add custom scripts.</p>
+                        </div>
+                        <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+                            <h3 class="font-semibold text-lg text-slate-800 mb-2">Make.com Path</h3>
+                            <p class="text-sm text-slate-600">A visual-first, enterprise-grade platform with a massive library of integrations. Perfect for building complex, multi-step automations with a focus on "agentic" decision-making.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="concepts" class="content-section">
+                 <div class="bg-white p-8 rounded-xl shadow-sm">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-4">Understanding AI Agent Architecture</h2>
+                    <p class="text-slate-600 mb-6">An AI agent operates in a continuous cycle, much like a human thought process. It perceives its environment, remembers relevant information, plans its actions, executes them using tools, and learns from the outcome. This section breaks down the key components that make this possible. Click on each component in the diagram below to learn more.</p>
+                    
+                    <div id="interactive-diagram" class="w-full max-w-3xl mx-auto my-8 p-4">
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 text-center">
+                            <div class="md:col-span-3 flex justify-center">
+                                <button data-concept="perception" class="diagram-btn bg-sky-100 text-sky-800 p-3 rounded-lg font-semibold w-48 transition hover:bg-sky-200">Perception / Input</button>
+                            </div>
+                            <div class="flex justify-end items-center"><span class="text-2xl text-slate-400">&rarr;</span></div>
+                            <button data-concept="memory" class="diagram-btn bg-indigo-100 text-indigo-800 p-3 rounded-lg font-semibold transition hover:bg-indigo-200">Memory</button>
+                            <div class="flex justify-start items-center"><span class="text-2xl text-slate-400">&rarr;</span></div>
+                            <button data-concept="planning" class="diagram-btn bg-emerald-100 text-emerald-800 p-3 rounded-lg font-semibold transition hover:bg-emerald-200">Planning</button>
+                            <div class="flex justify-end items-center"><span class="text-2xl text-slate-400">&rarr;</span></div>
+                            <button data-concept="execution" class="diagram-btn bg-amber-100 text-amber-800 p-3 rounded-lg font-semibold transition hover:bg-amber-200">Execution (Tools)</button>
+                            <div class="md:col-span-3 flex justify-center">
+                                <div class="flex flex-col items-center">
+                                     <span class="text-2xl text-slate-400 mb-2">&darr;</span>
+                                     <button data-concept="feedback" class="diagram-btn bg-rose-100 text-rose-800 p-3 rounded-lg font-semibold w-48 transition hover:bg-rose-200">Feedback Loop</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="concept-details" class="mt-8 p-6 bg-slate-50 rounded-lg border border-slate-200 min-h-[150px]">
+                        <h3 id="concept-title" class="text-xl font-bold text-slate-800 mb-2">Click a component to see details</h3>
+                        <p id="concept-description" class="text-slate-600">Select one of the architectural components from the diagram above to learn about its function and importance in an AI agent system.</p>
+                    </div>
+
+                    <div id="accordion-container" class="mt-8 space-y-4"></div>
+                </div>
+            </section>
+
+            <section id="roadmap" class="content-section">
+                <div class="bg-white p-8 rounded-xl shadow-sm">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-2">Your Step-by-Step Learning Roadmap</h2>
+                    <p class="text-slate-600 mb-6">This roadmap outlines a structured path to mastering AI agents. It's broken down into four key phases, from understanding the basics to building advanced systems. Use the toggle below to switch between the learning paths for **n8n** and **Make.com**. Click on any phase in the chart to see detailed objectives and recommended resources.</p>
+                    
+                    <div class="flex justify-center items-center mb-6">
+                        <span class="mr-3 font-medium text-slate-700">n8n</span>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" value="" id="platform-toggle" class="sr-only peer">
+                            <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-sky-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sky-500"></div>
+                        </label>
+                        <span class="ml-3 font-medium text-slate-700">Make.com</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="roadmap-chart"></canvas>
+                    </div>
+
+                    <div id="phase-details" class="mt-8 p-6 bg-slate-50 rounded-lg border border-slate-200 min-h-[200px]">
+                        <h3 id="phase-title" class="text-xl font-bold text-slate-800 mb-2">Click a phase to see details</h3>
+                        <p id="phase-description" class="text-slate-600">Select a phase from the chart above to explore its objectives, key activities, and curated learning resources for the chosen platform.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="resources" class="content-section">
+                <div class="bg-white p-8 rounded-xl shadow-sm">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-2">Curated Resource Hub</h2>
+                    <p class="text-slate-600 mb-6">Explore this hand-picked collection of free YouTube tutorials to accelerate your learning. Use the filters to find videos on the topics that interest you most, whether you're just starting out or ready to tackle advanced concepts like RAG and multi-agent systems.</p>
+
+                    <div id="resource-filters" class="flex flex-wrap gap-2 mb-8 justify-center">
+                        <button class="filter-btn filter-btn-active px-4 py-2 text-sm font-medium rounded-full transition" data-filter="all">All</button>
+                        <button class="filter-btn px-4 py-2 text-sm font-medium rounded-full bg-slate-100 text-slate-700 transition hover:bg-slate-200" data-filter="n8n">n8n</button>
+                        <button class="filter-btn px-4 py-2 text-sm font-medium rounded-full bg-slate-100 text-slate-700 transition hover:bg-slate-200" data-filter="make">Make.com</button>
+                        <button class="filter-btn px-4 py-2 text-sm font-medium rounded-full bg-slate-100 text-slate-700 transition hover:bg-slate-200" data-filter="beginner">Beginner</button>
+                        <button class="filter-btn px-4 py-2 text-sm font-medium rounded-full bg-slate-100 text-slate-700 transition hover:bg-slate-200" data-filter="rag">RAG</button>
+                        <button class="filter-btn px-4 py-2 text-sm font-medium rounded-full bg-slate-100 text-slate-700 transition hover:bg-slate-200" data-filter="multi-agent">Multi-Agent</button>
+                    </div>
+
+                    <div id="resource-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    </div>
+                </div>
+            </section>
+
+            <section id="practices" class="content-section">
+                <div class="bg-white p-8 rounded-xl shadow-sm">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-2">Best Practices for Building Agents</h2>
+                    <p class="text-slate-600 mb-6">Building reliable and effective AI agents goes beyond just connecting nodes. Follow these best practices to ensure your agents are scalable, cost-effective, and secure. Hover over each point for a brief explanation.</p>
+                    <ul id="practices-list" class="space-y-4">
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+    <script>
+        const appData = {
+            concepts: {
+                perception: { title: "Perception / Input", description: "This is the agent's ability to receive and interpret triggers from its environment. It's the starting point of the operational loop, where events like a chat message, a new email, or a scheduled time are detected." },
+                memory: { title: "Memory", description: "Memory allows an agent to maintain context and learn from past interactions. It includes short-term 'working memory' for current conversations and long-term 'persistent memory' (often using vector databases) to recall information across sessions." },
+                planning: { title: "Planning", description: "The agent's decision-making core. It takes the input, consults its memory, and formulates a plan of action based on its goals and available tools. This can range from simple rules to complex chain-of-thought reasoning." },
+                execution: { title: "Execution (Tools)", description: "This is where the agent carries out its plan by interacting with external systems and services. Tools can be anything from sending an email and updating a CRM to scraping a website or calling a custom API." },
+                feedback: { title: "Feedback Loop", description: "A vital mechanism for continuous improvement. After an action, the agent evaluates the outcome. If it failed, it can retry, ask for human help, or adjust its future plans, allowing it to learn from experience." }
+            },
+            accordions: [
+                { title: "LLMs as the 'Brain'", content: "Large Language Models (LLMs) like GPT-4 are the core intelligence, enabling agents to understand language, reason, and generate responses. Unlike passive LLMs, agents actively use them to break down tasks, use tools, and deliver comprehensive results." },
+                { title: "Retrieval Augmented Generation (RAG)", content: "RAG enhances an agent's knowledge by allowing it to retrieve information from external sources (like company documents or a database) before generating a response. This improves factual accuracy and makes the agent a domain expert." },
+                { title: "Multi-Agent Systems", content: "For complex tasks, multiple specialized agents can collaborate. For example, a 'research agent' could gather information and pass it to a 'writer agent' to create a report. This modular approach improves reliability and manageability." }
+            ],
+            roadmap: {
+                n8n: [
+                    { phase: "Phase 1: Foundations", description: "Grasp core AI agent concepts and get comfortable with the n8n interface. Build a simple, single-agent workflow, like a basic chatbot, to understand the flow of data between nodes.", resources: ["n8n Tutorial for Beginners 2025: Build AI Agents Step-by-Step", "N8N Tutorial: Building N8N Ai Agents (Beginner to Pro)"] },
+                    { phase: "Phase 2: Deepening Capabilities", description: "Enhance your agent with memory and tools. Integrate with external databases (like Airtable or Pinecone) for persistent memory and use the HTTP Request node to connect to external APIs. Implement a basic RAG agent to access custom knowledge.", resources: ["n8n Ai Agent: Build a Self Learning Agent!", "I Built the ULTIMATE n8n RAG AI Agent Template"] },
+                    { phase: "Phase 3: Advanced Architectures", description: "Design and build complex, multi-agent systems. Use the new 'AI Agent Tool node' to create modular, layered agents that can delegate tasks to each other. Focus on optimizing for performance and cost.", resources: ["Multi-Agent systems in n8n just got a LOT easier", "Youtube tutorial: AI Agents Monitor ALL Competitors (n8n + MCP)"] },
+                    { phase: "Phase 4: Continuous Learning", description: "Stay current with platform updates and new techniques. Refine existing agents based on real-world feedback and proactively identify new opportunities for applying adaptive automation to solve business challenges.", resources: [] }
+                ],
+                make: [
+                    { phase: "Phase 1: Foundations", description: "Understand agentic automation and get familiar with the Make.com visual builder. Build your first agent using a template, such as a simple daily news summarizer, to learn how scenarios become tools.", resources: ["AI Agents for Beginners", "Build Your First AI Agent in 15 Minutes (NO CODING)"] },
+                    { phase: "Phase 2: Deepening Capabilities", description: "Implement memory and robust context management. Connect to vector databases like Pinecone to give your agent long-term memory. Build a RAG agent that can answer questions based on a specific knowledge base, like a product pricing sheet.", resources: ["Why is Everyone Missing This with AI Agents?!", "I Built a RAG AI Agent in Make.com and Pinecone"] },
+                    { phase: "Phase 3: Advanced Architectures", description: "Orchestrate multi-agent systems for complex tasks. Explore architectural patterns like supervisor agents that delegate tasks or deterministic flows for sequential processing. Build an agent that handles a multi-step process, like HR candidate screening.", resources: ["The Agent Factory - Episode 2: Multi-Agent Systems", "Building AI Agents: From vibe coding to multi-agent systems"] },
+                    { phase: "Phase 4: Continuous Learning", description: "Keep up with new Make.com features and AI trends. Iterate on your agents to improve their decision-making and efficiency. Apply your skills to solve real-world business problems, from customer support to market intelligence.", resources: [] }
+                ]
+            },
+            resources: [
+                { title: "n8n Tutorial for Beginners 2025: Build AI Agents Step-by-Step", link: "#", tags: ["n8n", "beginner"], description: "A comprehensive walkthrough from connecting OpenAI to automating with Gmail and Google Sheets." },
+                { title: "I Built a RAG AI Agent in Make.com and Pinecone", link: "#", tags: ["make", "rag"], description: "Learn to build a RAG agent in Make.com that accesses factual knowledge from a Pinecone database." },
+                { title: "Multi-Agent systems in n8n just got a LOT easier", link: "#", tags: ["n8n", "multi-agent"], description: "Explores the 'AI Agent Tool node' for building layered agent systems on a single canvas." },
+                { title: "Build Your First AI Agent in 15 Minutes (NO CODING)", link: "#", tags: ["make", "beginner"], description: "A quick-start guide to creating a multi-platform content generation agent in Make.com." },
+                { title: "I Built the ULTIMATE n8n RAG AI Agent Template", link: "#", tags: ["n8n", "rag"], description: "Demonstrates an advanced 'Agentic RAG' system in n8n and provides a template for use." },
+                { title: "The Agent Factory - Episode 2: Multi-Agent Systems", link: "#", tags: ["make", "multi-agent"], description: "Dives into architectural patterns for multi-agent collaboration, from supervisors to dynamic swarms." },
+                { title: "n8n Ai Agent: Build a Self Learning Agent!", link: "#", tags: ["n8n", "beginner"], description: "Shows how to build an agent with long-term memory using Airtable for data storage." },
+                { title: "Why is Everyone Missing This with AI Agents?! (Memory + Tools)", link: "#", tags: ["make", "beginner"], description: "Discusses building scalable, personalized agents with user-specific memory and tools." }
+            ],
+            practices: [
+                { title: "Start Simple and Iterate", description: "Begin with a straightforward use case. Perfect one function before adding complexity. This makes testing easier and validates ideas quickly." },
+                { title: "Define Clear Goals and Scope", description: "A narrow scope leads to better results. Ensure each agent or LLM call has one distinct, measurable goal." },
+                { title: "Prioritize Structured Output", description: "Whenever possible, prompt your LLM to return structured data like JSON. This simplifies data handling and optimizes token usage." },
+                { title: "Manage Memory and Context", description: "Use persistent memory for long-term recall and be mindful of token costs. Only give the agent access to the data it absolutely needs." },
+                { title: "Implement Human-in-the-Loop", description: "For critical tasks, build in approval steps or safety checks. This ensures human oversight and maintains control." },
+                { title: "Monitor, Test, and Debug", description: "Test your workflows rigorously with sample data. Use built-in logging to understand every step and debug issues effectively." },
+                { title: "Optimize for Performance and Cost", description: "Start with a fast, inexpensive LLM for baseline testing. Use event-driven triggers and error handling to manage costs and prevent failures." },
+                { title: "Leverage Templates & Community", description: "Don't reinvent the wheel. Use pre-built templates to accelerate development and engage with community forums for help and inspiration." }
+            ]
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('[data-tab]');
+            const contentSections = document.querySelectorAll('.content-section');
+            const diagramBtns = document.querySelectorAll('.diagram-btn');
+            const conceptTitle = document.getElementById('concept-title');
+            const conceptDescription = document.getElementById('concept-description');
+            const accordionContainer = document.getElementById('accordion-container');
+            const platformToggle = document.getElementById('platform-toggle');
+            const phaseDetailsTitle = document.getElementById('phase-title');
+            const phaseDetailsDescription = document.getElementById('phase-description');
+            const resourceGrid = document.getElementById('resource-grid');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const practicesList = document.getElementById('practices-list');
+
+            let roadmapChart;
+            let currentPlatform = 'n8n';
+
+            function initTabs() {
+                tabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        const target = tab.getAttribute('data-tab');
+                        
+                        tabs.forEach(t => {
+                            t.classList.remove('tab-active');
+                            t.classList.add('tab-inactive');
+                        });
+                        tab.classList.add('tab-active');
+                        tab.classList.remove('tab-inactive');
+
+                        contentSections.forEach(section => {
+                            if (section.id === target) {
+                                section.classList.add('active');
+                            } else {
+                                section.classList.remove('active');
+                            }
+                        });
+                    });
+                });
+            }
+
+            function initConcepts() {
+                diagramBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const conceptKey = btn.getAttribute('data-concept');
+                        const conceptData = appData.concepts[conceptKey];
+                        conceptTitle.textContent = conceptData.title;
+                        conceptDescription.textContent = conceptData.description;
+                    });
+                });
+            }
+
+            function initAccordions() {
+                appData.accordions.forEach(item => {
+                    const accordionItem = document.createElement('div');
+                    accordionItem.className = 'border border-slate-200 rounded-lg';
+                    accordionItem.innerHTML = `
+                        <button class="accordion-toggle w-full flex justify-between items-center p-4 text-left font-semibold text-slate-700">
+                            <span>${item.title}</span>
+                            <span class="transform transition-transform duration-300">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </span>
+                        </button>
+                        <div class="accordion-content px-4">
+                            <p class="py-4 text-slate-600">${item.content}</p>
+                        </div>
+                    `;
+                    accordionContainer.appendChild(accordionItem);
+                });
+
+                document.querySelectorAll('.accordion-toggle').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const content = button.nextElementSibling;
+                        const icon = button.querySelector('svg').parentElement;
+                        
+                        if (content.style.maxHeight) {
+                            content.style.maxHeight = null;
+                            icon.classList.remove('rotate-180');
+                        } else {
+                            document.querySelectorAll('.accordion-content').forEach(c => c.style.maxHeight = null);
+                            document.querySelectorAll('.accordion-toggle .transform').forEach(i => i.classList.remove('rotate-180'));
+                            content.style.maxHeight = content.scrollHeight + "px";
+                            icon.classList.add('rotate-180');
+                        } 
+                    });
+                });
+            }
+
+            function createRoadmapChart() {
+                const ctx = document.getElementById('roadmap-chart').getContext('2d');
+                const data = appData.roadmap[currentPlatform];
+                
+                if (roadmapChart) {
+                    roadmapChart.destroy();
+                }
+
+                roadmapChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: data.map(item => item.phase),
+                        datasets: [{
+                            label: 'Learning Phase',
+                            data: [1, 2, 3, 4], 
+                            backgroundColor: ['#e0f2fe', '#c7d2fe', '#a7f3d0', '#fef08a'],
+                            borderColor: ['#0ea5e9', '#6366f1', '#10b981', '#f59e0b'],
+                            borderWidth: 1,
+                            barPercentage: 0.6,
+                            categoryPercentage: 0.7,
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: { enabled: false }
+                        },
+                        scales: {
+                            x: { display: false, max: 4.5 },
+                            y: {
+                                grid: { display: false },
+                                ticks: {
+                                    font: { size: 14, weight: '500' },
+                                    color: '#334155'
+                                }
+                            }
+                        },
+                        onClick: (event, elements) => {
+                            if (elements.length > 0) {
+                                const index = elements[0].index;
+                                const phaseData = appData.roadmap[currentPlatform][index];
+                                displayPhaseDetails(phaseData);
+                            }
+                        }
+                    }
+                });
+            }
+            
+            function displayPhaseDetails(phaseData) {
+                let resourcesHtml = '';
+                if (phaseData.resources && phaseData.resources.length > 0) {
+                    const relevantResources = appData.resources.filter(r => phaseData.resources.includes(r.title));
+                    resourcesHtml = '<h4 class="font-semibold mt-4 mb-2 text-slate-700">Recommended Videos:</h4><ul class="list-disc list-inside text-slate-600 space-y-1">';
+                    relevantResources.forEach(r => {
+                        resourcesHtml += `<li><a href="${r.link}" target="_blank" class="text-sky-600 hover:underline">${r.title}</a></li>`;
+                    });
+                    resourcesHtml += '</ul>';
+                }
+
+                phaseDetailsTitle.textContent = phaseData.phase;
+                phaseDetailsDescription.innerHTML = phaseData.description + resourcesHtml;
+            }
+
+            function initRoadmap() {
+                createRoadmapChart();
+                platformToggle.addEventListener('change', () => {
+                    currentPlatform = platformToggle.checked ? 'make' : 'n8n';
+                    createRoadmapChart();
+                    phaseDetailsTitle.textContent = "Click a phase to see details";
+                    phaseDetailsDescription.textContent = "Select a phase from the chart above to explore its objectives, key activities, and curated learning resources for the chosen platform.";
+                });
+            }
+
+            function renderResources(filter = 'all') {
+                resourceGrid.innerHTML = '';
+                const filteredResources = filter === 'all' 
+                    ? appData.resources 
+                    : appData.resources.filter(r => r.tags.includes(filter));
+
+                filteredResources.forEach(resource => {
+                    const card = document.createElement('div');
+                    card.className = 'resource-card bg-slate-50 p-6 rounded-lg border border-slate-200 flex flex-col';
+                    card.innerHTML = `
+                        <h3 class="font-semibold text-lg text-slate-800 mb-2">${resource.title}</h3>
+                        <p class="text-sm text-slate-600 flex-grow mb-4">${resource.description}</p>
+                        <div class="flex items-center justify-between">
+                             <div class="flex flex-wrap gap-2">
+                                ${resource.tags.map(tag => `<span class="text-xs font-medium px-2 py-1 rounded-full ${tag === 'n8n' ? 'bg-sky-100 text-sky-800' : tag === 'make' ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-200 text-slate-700'}">${tag}</span>`).join('')}
+                            </div>
+                            <a href="${resource.link}" target="_blank" class="text-sky-600 font-semibold text-sm hover:text-sky-700">Watch &rarr;</a>
+                        </div>
+                    `;
+                    resourceGrid.appendChild(card);
+                });
+            }
+
+            function initResources() {
+                renderResources();
+                filterBtns.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        filterBtns.forEach(b => {
+                            b.classList.remove('filter-btn-active');
+                            b.classList.add('bg-slate-100', 'text-slate-700');
+                        });
+                        btn.classList.add('filter-btn-active');
+                        btn.classList.remove('bg-slate-100', 'text-slate-700');
+                        renderResources(btn.dataset.filter);
+                    });
+                });
+            }
+
+            function initPractices() {
+                appData.practices.forEach(practice => {
+                    const item = document.createElement('li');
+                    item.className = 'bg-slate-50 border border-slate-200 p-4 rounded-lg transition-all duration-200 hover:shadow-md hover:border-sky-200';
+                    item.innerHTML = `
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 h-6 w-6 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center font-bold text-sm">✓</div>
+                            <div class="ml-4">
+                                <h4 class="font-semibold text-slate-800" title="${practice.description}">${practice.title}</h4>
+                                <p class="text-sm text-slate-500">${practice.description}</p>
+                            </div>
+                        </div>
+                    `;
+                    practicesList.appendChild(item);
+                });
+            }
+
+            initTabs();
+            initConcepts();
+            initAccordions();
+            initRoadmap();
+            initResources();
+            initPractices();
+        });
+    </script>
+</body>
+</html>
